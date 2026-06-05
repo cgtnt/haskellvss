@@ -3,8 +3,8 @@ import Crypto.Types
 
 -- evaluates a polynomial in finite field arithmetic at point x
 -- horner's scheme
-evaluatePoly :: Integer -> [Integer] -> Integer -> Integer 
-evaluatePoly prime coeffs x = foldr (\c acc -> (c + x*acc) `mod` prime) 0 coeffs
+evaluatePolynomial :: Integer -> Polynomial -> Integer -> Integer 
+evaluatePolynomial prime (Polynomial coeffs) x = foldr (\c acc -> (c + x*acc) `mod` prime) 0 coeffs
 
 -- raises a number to a power in finite field arithmetic
 -- fast binary exponentiation 
@@ -35,4 +35,4 @@ interpolate prime pts = (sum [((pointY pt) * influence (pointX pt) xs) `mod` pri
         influence_term x_k x_j 
             | x_k /= x_j = (x_k * mul_inv_mod prime (x_k - x_j)) `mod` prime
             | otherwise = 1
-        influence x_j xs = foldl (\acc x_k -> (acc * (influence_term x_k x_j) `mod` prime)) 1 xs
+        influence x_j x_all = foldl (\acc x_k -> (acc * (influence_term x_k x_j) `mod` prime)) 1 x_all 
