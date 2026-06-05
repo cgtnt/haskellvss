@@ -8,7 +8,10 @@ data Share = Share {
     shareValue :: Integer
 } deriving (Show)
 
-newtype Commitment = Commitment Integer deriving (Show)
+data Commitment = Commitment {
+    commitmentId :: Integer,
+    commitmentValue :: Integer
+} deriving (Show)
 
 -- math util types
 newtype Polynomial = Polynomial [Integer] deriving (Show)
