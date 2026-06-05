@@ -6,12 +6,12 @@ newtype Secret = Secret Integer deriving (Show)
 data Share = Share {
     shareId :: Integer, 
     shareValue :: Integer
-} deriving (Show)
+} deriving (Show, Read)
 
 data Commitment = Commitment {
     commitmentId :: Integer,
     commitmentValue :: Integer
-} deriving (Show)
+} deriving (Show, Read)
 
 -- math util types
 newtype Polynomial = Polynomial [Integer] deriving (Show)
