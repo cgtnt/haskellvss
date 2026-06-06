@@ -9,13 +9,13 @@ import Crypto.Constants
 import Crypto.Random
 import Crypto.RNG (CryptoRNGState)
 
--- generates a polynomial for sharing a secret into specified number of shares 
+-- Generates a polynomial for sharing a secret into specified number of shares 
 generatePolynomial :: CryptoRNGState -> Secret -> Integer -> IO Polynomial 
 generatePolynomial rngState (Secret s) k = do
     restCoeffs <- generateRandomKInField rngState shamirPrime (k-1)
     return $ Polynomial (s:restCoeffs)
 
--- split secret into n shares out of which k are needed to reconstruct it
+-- Splits secret into n shares out of which k are needed to reconstruct it
 splitSecret :: CryptoRNGState -> Secret -> Integer -> Integer -> IO ([Share], [Commitment])
 splitSecret rngState secret total threshold = do
     polynomial <- generatePolynomial rngState secret threshold
@@ -23,15 +23,17 @@ splitSecret rngState secret total threshold = do
     let commitments = calculateCommitments polynomial
     return (shares, commitments)
 
+-- Evaluates polynomial for secret sharing at n points to obtain n shares
 calculateShares :: Polynomial -> Integer -> [Share]
 calculateShares polynomial total = 
     [ Share { shareId = x, shareValue = evaluatePolynomial shamirPrime polynomial x } | x <- [1..total] ]
 
+-- Calculates commitments for verification of shares
 calculateCommitments :: Polynomial -> [Commitment]
 calculateCommitments (Polynomial coeffs) = 
     [ Commitment { commitmentId = c_id, commitmentValue = pow_mod vssPrime vssGenerator coeff} | (c_id, coeff) <- zip [0..] coeffs ]
 
--- attempts to verify the share against the global commitments
+-- Attempts to verify the share against the given commitments
 verifyShare :: Share -> [Commitment] -> Bool
 verifyShare share commitments = 
     left == right 
@@ -40,7 +42,8 @@ verifyShare share commitments =
         right_terms = [ pow_mod vssPrime (commitmentValue com) ((shareId share) ^ (commitmentId com)) | com <- commitments ] 
         right = foldl (\acc x -> (acc * x) `mod` vssPrime) 1 right_terms
 
--- attempts to reconstruct the secret from given shares
+-- Attempts to reconstruct the secret from given shares
+-- Returns either the reconstructed share or error message if there are not enough valid shares to reconstruct the secret
 reconstructSecret :: [Share] -> [Commitment] -> Either String Secret 
 reconstructSecret shares commitments = 
     if (length verified_shares >= threshold) then

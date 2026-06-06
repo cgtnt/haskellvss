@@ -1,12 +1,12 @@
 module Crypto.Math where
 import Crypto.Types
 
--- evaluates a polynomial in finite field arithmetic at point x
--- horner's scheme
+-- Evaluates a polynomial in finite field arithmetic at value x 
+-- Horner's scheme
 evaluatePolynomial :: Integer -> Polynomial -> Integer -> Integer 
 evaluatePolynomial prime (Polynomial coeffs) x = foldr (\c acc -> (c + x*acc) `mod` prime) 0 coeffs
 
--- raises a number to a power in finite field arithmetic
+-- Raises a number to a power in finite field arithmetic
 -- fast binary exponentiation 
 pow_mod :: Integer -> Integer -> Integer -> Integer 
 pow_mod prime num pow = helper 1 (num `mod` prime) pow
@@ -22,12 +22,12 @@ pow_mod prime num pow = helper 1 (num `mod` prime) pow
                             else acc
             in helper next_acc next_base next_pow
 
--- calculates multiplicative inverse of a number in finite field arithmetic
+-- Calculates multiplicative inverse of a number in finite field arithmetic
 -- fermats little theorem
 mul_inv_mod :: Integer -> Integer -> Integer 
 mul_inv_mod prime num = pow_mod prime num (prime - 2) 
 
--- lagrange interpolation in finite field arithmetic
+-- Lagrange interpolation in finite field arithmetic
 interpolate :: Integer -> [Point] -> Integer
 interpolate prime pts = (sum [((pointY pt) * influence (pointX pt) xs) `mod` prime | pt <- pts]) `mod` prime
     where

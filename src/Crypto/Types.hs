@@ -1,6 +1,6 @@
 module Crypto.Types where
 
--- cryptographic types
+-- Cryptographic types
 newtype Secret = Secret Integer deriving (Show)
 
 data Share = Share {
@@ -13,7 +13,7 @@ data Commitment = Commitment {
     commitmentValue :: Integer
 } deriving (Show, Read)
 
--- math util types
+-- Math util types
 newtype Polynomial = Polynomial [Integer] deriving (Show)
 
 data Point = Point {

@@ -20,6 +20,7 @@ main = do
             putStrLn "[Error] Invalid arguments. Usage:"
             printUsage
 
+-- Handler for the split command - splits a secret into given number of shares
 runSplit :: Crypto.RNG.CryptoRNGState -> FilePath -> Integer -> Integer -> IO ()
 runSplit rngState secretFile total threshold = do
     if threshold > total then
@@ -38,6 +39,7 @@ runSplit rngState secretFile total threshold = do
 
         putStrLn "[Sucess] Shares written to files."
     
+-- Handler for the verify command - verifies if a share is valid against given commitments
 runVerify :: FilePath -> FilePath -> IO ()
 runVerify shareFile commitmentsFile = do
     share <- readShare shareFile
@@ -49,6 +51,7 @@ runVerify shareFile commitmentsFile = do
     else
         putStrLn "[Error] Share is invalid."
 
+-- Handler for the reconstruct command - attempts to reconstruct the secret from given shares
 runReconstruct :: [FilePath] -> IO ()
 runReconstruct (commitmentsFile : secretFile : shareFiles) = do
     commitments <- readCommitments commitmentsFile
@@ -64,6 +67,7 @@ runReconstruct (commitmentsFile : secretFile : shareFiles) = do
             writeFile secretFile (show secret)
 runReconstruct _ = putStrLn "[Error] Not enough arguments for reconstruct. See <help>."
 
+-- Handler for help command - prints usage guide
 printUsage :: IO () 
 printUsage = do
     putStrLn ""
