@@ -1,13 +1,13 @@
 # HaskellVSS
 
-A CLI tool for splitting a file into multiple secret shares, and reconstructing a file from shares, using Feldman's Verifiable Secret Sharing. 
+A CLI tool for splitting a file into multiple secret shares, and reconstructing the file from shares, using Feldman's Verifiable Secret Sharing. 
 
 ## Setup 
 The program is built using cabal which will also download the `crypto-rng` dependency used for secure random number generation. In the top-level directory of the respository:
 ```
 cabal build
 ```
-Then to run it either run the compiled executable in `dist-*` folder or:
+Then to run it either run the compiled executable `haskellvss` in (a subdirectory of) `dist-*` folder or:
 ```
 cabal run -- haskellvss <arguments...>
 ```
