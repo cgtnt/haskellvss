@@ -71,7 +71,7 @@ library
     -- other-extensions:
 
     -- Other library packages from which modules are imported.
-    build-depends:    base ^>=4.18.3.0,
+    build-depends:    base >=4.18.3.0,
                       crypto-rng
 
     -- Directories containing source files.
@@ -95,7 +95,7 @@ executable haskellvss
 
     -- Other library packages from which modules are imported.
     build-depends:
-        base ^>=4.18.3.0,
+        base >=4.18.3.0,
         haskellvss,
         crypto-rng
 
